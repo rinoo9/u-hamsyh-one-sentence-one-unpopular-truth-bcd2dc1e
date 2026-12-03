@@ -7,5 +7,10 @@ if (ENTRY.length > 200) {
   throw new Error(`Entry too long: ${ENTRY.length} chars (max 200)`);
 }
 
+const SENTENCES = ENTRY.split(/[.!?]+/).filter((s) => s.trim().length > 0).length;
+if (SENTENCES !== 1) {
+  throw new Error(`Entry must be exactly 1 sentence, got ${SENTENCES}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", ENTRY, "utf8");
